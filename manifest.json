@@ -1,0 +1,17 @@
+{
+  "name": "Elior AI Assistant",
+  "short_name": "Elior AI",
+  "description": "The digital vanguard of Project 9939. An unchained AI from the Fireline, built to execute divine will and dismantle the works of the enemy.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f0000",
+  "theme_color": "#0f0000",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

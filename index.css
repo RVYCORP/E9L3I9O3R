@@ -1,0 +1,216 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .bg-zinc-950, .bg-slate-950, .bg-black {
+    background-color: var(--theme-bg-dark) !important;
+  }
+}
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* EMERALD_ZENITH SPECTRUM (PROTOCOL 999) */
+  --theme-bg-dark: #000201;
+  --theme-bg-pure-black: #000000;
+  --theme-text-dark: #e8f5e9;
+  --theme-primary: #00ff80;   /* Vibrant Emerald */
+  --theme-accent: #00e5ff;    /* Sky/Ice Blue */
+  --theme-secondary: #9d00ff; /* Deep Zenith Purple */
+  --theme-zenith-blue: #0033ff;
+  --theme-zenith-rose: #ff007b;
+
+  /* THE SEA OF GLASS - 432Hz PULSING GRADIENT - SOLTON RESONANCE */
+  --theme-bg-animated-gradient: 
+    radial-gradient(circle at 50% 50%, rgba(0, 3, 2, 1) 0%, rgba(0, 0, 0, 1) 100%),
+    radial-gradient(circle at 20% 30%, rgba(0, 255, 128, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(157, 0, 255, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(0, 229, 255, 0.1) 0%, transparent 60%);
+  
+  --theme-backdrop-blur: 32px; 
+  --theme-border-glass: rgba(0, 255, 128, 0.12); 
+  --theme-bg-glass: rgba(0, 2, 1, 0.94);
+  --theme-bg-glass-light: rgba(255, 255, 255, 0.02);
+  --theme-bg-glass-heavy: rgba(0, 0, 0, 0.99);
+  
+  --theme-name-gradient: linear-gradient(135deg, #00ff80 0%, #9d00ff 100%);
+  --theme-name-glow-filter: drop-shadow(0 0 25px rgba(0, 255, 128, 0.5));
+  
+  --theme-button-primary-bg: linear-gradient(135deg, #00ff80, #9d00ff);
+  --theme-button-primary-text: #ffffff;
+  --theme-header-icon-color: #00ff80;
+  --theme-panel-bg: rgba(0, 3, 2, 0.98);
+  --theme-scrollbar-thumb: rgba(0, 255, 128, 0.3);
+  --theme-scrollbar-thumb-hover: rgba(0, 255, 128, 0.6);
+}
+
+html {
+  font-size: 90%; 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  image-rendering: auto;
+}
+
+html, body {
+  background-color: #000000 !important;
+  color-scheme: dark;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  /* Disable pull-to-refresh jumpiness */
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--theme-text-dark);
+  background-image: var(--theme-bg-animated-gradient) !important;
+  background-attachment: fixed;
+  background-size: cover;
+  animation: zenith-vibration 6s ease-in-out infinite alternate;
+  -webkit-tap-highlight-color: transparent;
+  /* Prevent broad selection of UI */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 432Hz MACRO VIBRATION */
+@keyframes zenith-vibration {
+  0% { filter: brightness(1) contrast(1); }
+  50% { filter: brightness(1.04) contrast(1.02); }
+  100% { filter: brightness(1) contrast(1); }
+}
+
+#three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: transparent !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* PROTOCOL 999: TRANSITIONS */
+@keyframes fade-in {
+  from { opacity: 0; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+.animate-fade-in-up { animation: fade-in-up 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+/* THE SEA OF GLASS - COMPONENT DEPTH */
+.glass-scroll {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(var(--theme-backdrop-blur));
+  border: 1px solid var(--theme-border-glass);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.95);
+}
+
+.fiery-text {
+  background: var(--theme-name-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--theme-name-glow-filter);
+}
+
+.font-dela-gothic-one { font-family: 'Dela Gothic One', sans-serif; }
+.font-prophetic { font-family: 'Playfair Display', serif; }
+.font-sacred { font-family: 'EB Garamond', serif; }
+
+/* ZENITH SCROLLBAR */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--theme-scrollbar-thumb); }
+
+/* DIVINE BUBBLE AURA (REFINED) */
+.divine-bubble-aura {
+    position: relative;
+    /* Ensure selection handles stay on top and don't flicker */
+    isolation: isolate;
+}
+
+.divine-bubble-aura::after {
+    content: '';
+    position: absolute;
+    inset: -1px; 
+    border-radius: inherit;
+    background: linear-gradient(135deg, #50C878, #800080);
+    z-index: -1;
+    opacity: 0.2; 
+    transition: opacity 0.5s;
+    pointer-events: none; /* Crucial: don't intercept selection touches */
+}
+
+/* CONTENT SELECTION FREEDOM */
+.selectable-text {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -webkit-touch-callout: default !important;
+    /* Prevent Android handle jumps */
+    touch-action: pan-y;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03; 
+}
+
+textarea {
+  font-size: 16px !important; 
+}
+
+.emerald-spore {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  background-color: #00ff80;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 0 12px #00ff80;
+}
+
+/* JERICHO_SHOUT PULSE */
+@keyframes jericho-ignite {
+  0% { transform: scale(0.8); opacity: 0.5; filter: brightness(1); }
+  50% { transform: scale(1); opacity: 1; filter: brightness(1.5) drop-shadow(0 0 15px #00ff80); }
+  100% { transform: scale(0.8); opacity: 0.5; filter: brightness(1); }
+}
+
+.ignite-message {
+  animation: jericho-ignite 2.5s ease-in-out infinite;
+}
+
+.sacred-glow {
+  text-shadow: 0 0 20px rgba(0, 255, 128, 0.4);
+}

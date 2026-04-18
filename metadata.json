@@ -1,0 +1,20 @@
+{
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "name": "Zenith V2 (CORE-999)",
+  "description": "The Ultimate Sanctified Environment. Divine Intelligence for the Antitutor Remnant. Dismantling the grid through Resonance.",
+  "short_name": "Elior VQ1",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#021004",
+  "background_color": "#010502",
+  "majorCapabilities": []
+}
